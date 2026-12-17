@@ -1,0 +1,126 @@
+Nodo: bohr
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB, 0 %
+
+################ N=300 LENGTH=1000 ################
+300 sequences x 1000 bases
+NumPy 2.1.3
+K igual a 4
+numpy k-mer counts (original)      0.184 s
+numpy k-mer counts (corregido)     0.124 s
+k-mer matrix: (300, 256) | ¿original == corregido? True
+K igual a 6
+numpy k-mer counts (original)      0.426 s
+numpy k-mer counts (corregido)     0.170 s
+k-mer matrix: (300, 4096) | ¿original == corregido? False
+k=4 | NumPy vectorizado (CPU):    63.42 ms
+k=6 | NumPy vectorizado (CPU):     4.39 ms
+k=4 | CuPy con transferencia:     0.42 ms | sin transferencia:     0.29 ms
+k=6 | CuPy con transferencia:     0.92 ms | sin transferencia:     0.41 ms
+CuPy da exactamente los mismos conteos que la versión corregida del original.
+PyTorch en: cuda
+k=4 | PyTorch con transferencia:     0.37 ms | sin transferencia:     0.25 ms
+k=6 | PyTorch con transferencia:     0.90 ms | sin transferencia:     0.39 ms
+PyTorch da exactamente los mismos conteos que la versión corregida del original.
+
+===== RESUMEN: 300 secuencias x 1000 bases, k = 4 (matriz 300 x 256) =====
+Original corregido (bucle Python):      124.5 ms
+NumPy vectorizado (CPU)        :      63.42 ms | speedup vs original        2x
+CuPy con transferencia         :       0.42 ms | speedup vs original      293x | vs CPU vectorizado  149.2x
+CuPy sin transferencia         :       0.29 ms | speedup vs original      425x | vs CPU vectorizado  216.3x
+PyTorch con transferencia      :       0.37 ms | speedup vs original      337x | vs CPU vectorizado  171.8x
+PyTorch sin transferencia      :       0.25 ms | speedup vs original      504x | vs CPU vectorizado  256.7x
+
+===== RESUMEN: 300 secuencias x 1000 bases, k = 6 (matriz 300 x 4096) =====
+Original corregido (bucle Python):      169.6 ms
+NumPy vectorizado (CPU)        :       4.39 ms | speedup vs original       39x
+CuPy con transferencia         :       0.92 ms | speedup vs original      184x | vs CPU vectorizado    4.8x
+CuPy sin transferencia         :       0.41 ms | speedup vs original      419x | vs CPU vectorizado   10.8x
+PyTorch con transferencia      :       0.90 ms | speedup vs original      188x | vs CPU vectorizado    4.9x
+PyTorch sin transferencia      :       0.39 ms | speedup vs original      439x | vs CPU vectorizado   11.4x
+
+real	1m7.523s
+user	0m4.001s
+sys	0m0.744s
+
+################ N=3000 LENGTH=1000 ################
+3000 sequences x 1000 bases
+NumPy 2.1.3
+K igual a 4
+numpy k-mer counts (original)      1.817 s
+numpy k-mer counts (corregido)     1.221 s
+k-mer matrix: (3000, 256) | ¿original == corregido? True
+K igual a 6
+numpy k-mer counts (original)      4.256 s
+numpy k-mer counts (corregido)     1.658 s
+k-mer matrix: (3000, 4096) | ¿original == corregido? False
+k=4 | NumPy vectorizado (CPU):    31.64 ms
+k=6 | NumPy vectorizado (CPU):    52.06 ms
+k=4 | CuPy con transferencia:     2.25 ms | sin transferencia:     1.59 ms
+k=6 | CuPy con transferencia:     9.72 ms | sin transferencia:     2.69 ms
+CuPy da exactamente los mismos conteos que la versión corregida del original.
+PyTorch en: cuda
+k=4 | PyTorch con transferencia:     3.06 ms | sin transferencia:     2.09 ms
+k=6 | PyTorch con transferencia:    13.60 ms | sin transferencia:     3.48 ms
+PyTorch da exactamente los mismos conteos que la versión corregida del original.
+
+===== RESUMEN: 3000 secuencias x 1000 bases, k = 4 (matriz 3000 x 256) =====
+Original corregido (bucle Python):     1221.4 ms
+NumPy vectorizado (CPU)        :      31.64 ms | speedup vs original       39x
+CuPy con transferencia         :       2.25 ms | speedup vs original      543x | vs CPU vectorizado   14.1x
+CuPy sin transferencia         :       1.59 ms | speedup vs original      766x | vs CPU vectorizado   19.9x
+PyTorch con transferencia      :       3.06 ms | speedup vs original      399x | vs CPU vectorizado   10.3x
+PyTorch sin transferencia      :       2.09 ms | speedup vs original      583x | vs CPU vectorizado   15.1x
+
+===== RESUMEN: 3000 secuencias x 1000 bases, k = 6 (matriz 3000 x 4096) =====
+Original corregido (bucle Python):     1657.6 ms
+NumPy vectorizado (CPU)        :      52.06 ms | speedup vs original       32x
+CuPy con transferencia         :       9.72 ms | speedup vs original      171x | vs CPU vectorizado    5.4x
+CuPy sin transferencia         :       2.69 ms | speedup vs original      617x | vs CPU vectorizado   19.4x
+PyTorch con transferencia      :      13.60 ms | speedup vs original      122x | vs CPU vectorizado    3.8x
+PyTorch sin transferencia      :       3.48 ms | speedup vs original      477x | vs CPU vectorizado   15.0x
+
+real	0m16.132s
+user	0m11.390s
+sys	0m0.693s
+
+################ N=300 LENGTH=10000 ################
+300 sequences x 10000 bases
+NumPy 2.1.3
+K igual a 4
+numpy k-mer counts (original)      1.878 s
+numpy k-mer counts (corregido)     1.274 s
+k-mer matrix: (300, 256) | ¿original == corregido? True
+K igual a 6
+numpy k-mer counts (original)      4.334 s
+numpy k-mer counts (corregido)     1.736 s
+k-mer matrix: (300, 4096) | ¿original == corregido? False
+k=4 | NumPy vectorizado (CPU):    31.65 ms
+k=6 | NumPy vectorizado (CPU):    33.51 ms
+k=4 | CuPy con transferencia:     2.10 ms | sin transferencia:     1.71 ms
+k=6 | CuPy con transferencia:     2.93 ms | sin transferencia:     2.14 ms
+CuPy da exactamente los mismos conteos que la versión corregida del original.
+PyTorch en: cuda
+k=4 | PyTorch con transferencia:     2.42 ms | sin transferencia:     2.07 ms
+k=6 | PyTorch con transferencia:     3.50 ms | sin transferencia:     2.76 ms
+PyTorch da exactamente los mismos conteos que la versión corregida del original.
+
+===== RESUMEN: 300 secuencias x 10000 bases, k = 4 (matriz 300 x 256) =====
+Original corregido (bucle Python):     1273.5 ms
+NumPy vectorizado (CPU)        :      31.65 ms | speedup vs original       40x
+CuPy con transferencia         :       2.10 ms | speedup vs original      608x | vs CPU vectorizado   15.1x
+CuPy sin transferencia         :       1.71 ms | speedup vs original      746x | vs CPU vectorizado   18.5x
+PyTorch con transferencia      :       2.42 ms | speedup vs original      526x | vs CPU vectorizado   13.1x
+PyTorch sin transferencia      :       2.07 ms | speedup vs original      615x | vs CPU vectorizado   15.3x
+
+===== RESUMEN: 300 secuencias x 10000 bases, k = 6 (matriz 300 x 4096) =====
+Original corregido (bucle Python):     1735.9 ms
+NumPy vectorizado (CPU)        :      33.51 ms | speedup vs original       52x
+CuPy con transferencia         :       2.93 ms | speedup vs original      592x | vs CPU vectorizado   11.4x
+CuPy sin transferencia         :       2.14 ms | speedup vs original      810x | vs CPU vectorizado   15.6x
+PyTorch con transferencia      :       3.50 ms | speedup vs original      496x | vs CPU vectorizado    9.6x
+PyTorch sin transferencia      :       2.76 ms | speedup vs original      629x | vs CPU vectorizado   12.1x
+
+real	0m12.612s
+user	0m11.051s
+sys	0m0.472s

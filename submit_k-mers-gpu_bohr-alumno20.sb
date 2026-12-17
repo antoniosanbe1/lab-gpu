@@ -1,0 +1,23 @@
+#!/bin/bash
+#SBATCH -J kmers-gpu
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno20/lab-gpu
+#SBATCH --ntasks=1
+#SBATCH -o %x-%j.out
+#SBATCH --time=00:30:00
+
+module load anaconda/2025.06
+module load cuda/12.3
+
+echo "Nodo: $(hostname)"
+nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv
+
+# Caso base y las dos pruebas adicionales del enunciado (k = 4 y k = 6 en cada una)
+for CONF in "N=300 LENGTH=1000" "N=3000 LENGTH=1000" "N=300 LENGTH=10000"; do
+    echo
+    echo "################ $CONF ################"
+    time ipython k-mers-gpu-alumno20.ipynb $CONF
+done
+
+module unload cuda/12.3
+module unload anaconda/2025.06
