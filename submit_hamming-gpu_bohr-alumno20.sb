@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH -J hamming-gpu
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno20/lab-gpu
+#SBATCH --ntasks=1
+#SBATCH -o %x-%j.out
+#SBATCH --time=00:15:00
+
+module load anaconda/2025.06
+module load cuda/12.3
+
+echo "Nodo: $(hostname)"
+nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv
+python -c "import cupy, torch; print('CuPy', cupy.__version__, '| PyTorch', torch.__version__, '| CUDA:', torch.cuda.is_available())"
+
+time ipython hamming-gpu-alumno20.ipynb N=1000 LENGTH=10000
+
+module unload cuda/12.3
+module unload anaconda/2025.06

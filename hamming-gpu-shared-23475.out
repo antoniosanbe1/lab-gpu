@@ -1,0 +1,24 @@
+Nodo: bohr
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB, 0 %
+CuPy 13.6.0 | PyTorch 2.9.0+cu128 | CUDA: True
+1000 sequences x 10000 bases -> 499,500 pairs
+Hamming numpy (CPU) sobre 300x1000: 4.231 s
+  -> tiempo ESTIMADO para 1000x10000 (escala N^2*L, x111): 471 s
+NumPy matmul (CPU, 1000x10000): 277.0 ms
+¿CuPy coincide con el original? True
+CuPy con transferencia: 8.50 ms | sin transferencia: 6.78 ms
+¿PyTorch coincide con el original? True
+PyTorch con transferencia: 10.16 ms | sin transferencia: 6.35 ms
+
+===== RESUMEN: 1000 secuencias x 10000 bases =====
+Original (triple bucle Python) [ESTIMADO]: 471.19 s
+NumPy matmul (CPU)            :    276.97 ms | speedup vs original      1701x
+CuPy con transferencia        :      8.50 ms | speedup vs original     55442x | vs CPU matmul   32.6x
+CuPy sin transferencia        :      6.78 ms | speedup vs original     69548x | vs CPU matmul   40.9x
+PyTorch con transferencia     :     10.16 ms | speedup vs original     46377x | vs CPU matmul   27.3x
+PyTorch sin transferencia     :      6.35 ms | speedup vs original     74248x | vs CPU matmul   43.6x
+
+real	0m19.486s
+user	0m7.251s
+sys	0m0.643s
